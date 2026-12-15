@@ -1,0 +1,60 @@
+# Starship config - Glassy / Noctalia Pill theme (from r/niri "my glassy niri")
+add_newline = true
+
+format = """
+$cmd_duration$directory$git_branch$git_status
+$character"""
+
+[line_break]
+disabled = false
+
+[character]
+success_symbol = "[󰐊](bold green) "
+error_symbol = "[󰐊](bold red) "
+
+[package]
+disabled = true
+
+[cmd_duration]
+min_time = 0
+show_milliseconds = false
+style = "bold bg:#f9e2af fg:#11111b"
+format = "[](bold fg:#f9e2af)[󰪢 $duration]($style)[](bold fg:#f9e2af) "
+
+[directory]
+home_symbol = "~"
+read_only = " 󰌾"
+style = "bold bg:#94e2d5 fg:#11111b"
+truncation_length = 3
+truncation_symbol = ".../"
+format = "[](bold fg:#94e2d5)[󰉋 → $path]($style)[](bold fg:#94e2d5) "
+
+[directory.substitutions]
+"Desktop" = " 󰇄 "
+"Documents" = " 󰈙 "
+"Downloads" = " 󰉍 "
+"Music" = " 󰎈 "
+"Pictures" = " 󰉏 "
+"Videos" = " 󰕧 "
+"GitHub" = " 󰊤 "
+
+[git_branch]
+style = "bold bg:#cba6f7 fg:#11111b"
+symbol = "󰘬 "
+truncation_length = 15
+truncation_symbol = ""
+format = "[](bold fg:#cba6f7)[$symbol$branch]($style)[](bold fg:#cba6f7) "
+
+[git_status]
+style = "bold bg:#f38ba8 fg:#11111b"
+format = "[](bold fg:#f38ba8)[$all_status$ahead_behind]($style)[](bold fg:#f38ba8) "
+conflicted = "󰞇 "
+ahead = "󰜷 "
+behind = "󰜮 "
+diverged = "󰹹 "
+untracked = "󰡯 "
+stashed = "󰀼 "
+modified = "󰏫 "
+staged = "󰐗 "
+renamed = "󰑕 "
+deleted = "󰆴 "
