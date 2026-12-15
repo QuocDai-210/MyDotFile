@@ -3,27 +3,22 @@
 set -euo pipefail
 R="$(cd "$(dirname "$0")" && pwd)"
 
-# 1. packages (yay must exist first for AUR)
-sudo pacman -S --needed - < "$R/system/pkglist-native.txt"
-command -v yay >/dev/null && yay -S --needed - < "$R/system/pkglist-aur.txt"
-
-# 2. user files -> $HOME
+# 1. user files -> $HOME
 mkdir -p "$HOME/.config"; cp -a "$R/.config/." "$HOME/.config/"
 mkdir -p "$HOME/.local"; cp -a "$R/.local/." "$HOME/.local/"
-mkdir -p "$HOME/.claude"; cp -a "$R/.claude/." "$HOME/.claude/"
 cp -a "$R/.bashrc" "$R/.bash_profile" "$HOME/"
 dconf load / < "$R/system/dconf.ini"
 
-# 3. system files
+# 2. system files
 sudo cp -a "$R/system/etc/." /etc/
 sudo mkdir -p /usr/share/sddm/themes && sudo cp -a "$R/system/sddm-themes/." /usr/share/sddm/themes/
 
-# 4. services
+# 3. services
 grep -v '^$' "$R/system/services-system.txt" | xargs -r sudo systemctl enable
 grep -v '^$' "$R/system/services-user.txt" | xargs -r systemctl --user enable
 systemctl --user mask mako.service   # mako masked on the source machine
 
-# 5. lockscreen theme assets: themes_link -> qylock themes (not vendored, 650MB)
+# 4. lockscreen theme assets: themes_link -> qylock themes (not vendored, 650MB)
 if [ ! -d "$HOME/Projects/qylock" ]; then
   mkdir -p "$HOME/Projects" && git clone https://github.com/Darkkal44/qylock "$HOME/Projects/qylock"
 fi
