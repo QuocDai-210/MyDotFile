@@ -324,7 +324,7 @@ binds {
     Mod+C hotkey-overlay-title="Open Clipboard" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
     Mod+D hotkey-overlay-title="Run an Application: Noctalia Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+E hotkey-overlay-title="Open File Explorer" { spawn "nautilus"; }
-    Mod+L hotkey-overlay-title="Lock the Screen" { spawn "noctalia" "msg" "session" "lock"; }
+    Mod+L hotkey-overlay-title="Lock the Screen" { spawn "/home/quocdai210/.local/share/quickshell-lockscreen/lock.sh"; }
     Mod+N hotkey-overlay-title="Toggle Notifications" { spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications"; }
     Mod+O repeat=false { toggle-overview; }
     Mod+P hotkey-overlay-title="Toggle Play/Pause" { spawn "noctalia" "msg" "media" "toggle"; }
@@ -333,7 +333,7 @@ binds {
     Mod+V hotkey-overlay-title="Volume Control" { spawn "noctalia" "msg" "panel-toggle" "control-center" "audio"; }
     Mod+W hotkey-overlay-title="Wallpaper Manager" { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
 
-    Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "noctalia" "msg" "session" "lock"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "/home/quocdai210/.local/share/quickshell-lockscreen/lock.sh"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -609,4 +609,8 @@ output "eDP-1" {
     mode "1920x1080@144.003"
     scale 1
     position x=0 y=0
+}
+
+switch-events {
+    lid-close { spawn "/home/quocdai210/.local/share/quickshell-lockscreen/lock.sh"; }
 }
