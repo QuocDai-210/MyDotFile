@@ -28,6 +28,7 @@ systemctl --user mask mako.service   # mako masked on the source machine
 if [ ! -d "$HOME/Projects/qylock" ]; then
   mkdir -p "$HOME/Projects" && git clone https://github.com/Darkkal44/qylock "$HOME/Projects/qylock"
 fi
+cp -a "$R/qylock-themes/." "$HOME/Projects/qylock/themes/"   # theme in use, exact copy
 ln -sfn "$HOME/Projects/qylock/themes" "$HOME/.local/share/quickshell-lockscreen/themes_link"
 fc-cache -f
 command -v code >/dev/null && xargs -r -n1 code --install-extension < "$R/system/vscode-extensions.txt"
