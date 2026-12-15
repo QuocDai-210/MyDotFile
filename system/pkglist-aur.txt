@@ -1,0 +1,7 @@
+google-chrome
+gtk2
+niri-display-settings-git
+palemoon-gtk3-bin
+postman-bin
+visual-studio-code-bin
+yay

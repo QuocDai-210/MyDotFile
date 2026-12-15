@@ -1,0 +1,15 @@
+bluetooth.service
+docker.service
+NetworkManager-dispatcher.service
+NetworkManager-wait-online.service
+NetworkManager.service
+nvidia-hibernate.service
+nvidia-resume.service
+nvidia-suspend.service
+rtkit-daemon.service
+sddm.service
+systemd-timesyncd.service
+ufw.service
+systemd-userdbd.socket
+remote-fs.target
+fstrim.timer
