@@ -333,7 +333,7 @@ binds {
     Mod+V hotkey-overlay-title="Volume Control" { spawn "noctalia" "msg" "panel-toggle" "control-center" "audio"; }
     Mod+W hotkey-overlay-title="Wallpaper Manager" { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
 
-    Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "/home/quocdai210/.local/share/quickshell-lockscreen/lock.sh"; }
+    Super+Alt+L hotkey-overlay-title="Lock and Suspend" { spawn-sh "pgrep -x quickshell >/dev/null || (/home/quocdai210/.local/share/quickshell-lockscreen/lock.sh & sleep 2); systemctl suspend"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
