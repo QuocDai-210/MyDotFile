@@ -12,6 +12,7 @@ mkdir -p "$HOME/.config"; cp -a "$R/.config/." "$HOME/.config/"
 mkdir -p "$HOME/.local"; cp -a "$R/.local/." "$HOME/.local/"
 mkdir -p "$HOME/.claude"; cp -a "$R/.claude/." "$HOME/.claude/"
 cp -a "$R/.bashrc" "$R/.bash_profile" "$HOME/"
+[ -f "$HOME/.gitconfig" ] || { cp "$R/.gitconfig" "$HOME/"; read -rp "git email: " e; git config --global user.email "$e"; }
 dconf load / < "$R/system/dconf.ini"
 
 # 3. system files
@@ -29,4 +30,5 @@ if [ ! -d "$HOME/Projects/qylock" ]; then
 fi
 ln -sfn "$HOME/Projects/qylock/themes" "$HOME/.local/share/quickshell-lockscreen/themes_link"
 fc-cache -f
+command -v code >/dev/null && xargs -r -n1 code --install-extension < "$R/system/vscode-extensions.txt"
 echo "Done. Log out and back in."
