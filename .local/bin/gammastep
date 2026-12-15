@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+PIDFILE="${XDG_RUNTIME_DIR:-/tmp}/tide-gammastep.pid"
+
+is_enable=false
+is_disable=false
+temp=""
+
+args=("$@")
+for i in "${!args[@]}"; do
+    if [[ "${args[$i]}" == "-x" ]]; then
+        is_disable=true
+    elif [[ "${args[$i]}" == "-O" ]]; then
+        is_enable=true
+        temp="${args[$((i+1))]}"
+    fi
+done
+
+if [[ "$is_disable" == true ]]; then
+    if [[ -f "$PIDFILE" ]]; then
+        kill "$(cat "$PIDFILE")" 2>/dev/null || true
+        rm -f "$PIDFILE"
+    fi
+    pkill -f "/usr/bin/gammastep" 2>/dev/null || true
+    exit 0
+elif [[ "$is_enable" == true ]]; then
+    if [[ -f "$PIDFILE" ]]; then
+        kill "$(cat "$PIDFILE")" 2>/dev/null || true
+        rm -f "$PIDFILE"
+    fi
+    pkill -f "/usr/bin/gammastep" 2>/dev/null || true
+    temp="${temp:-4500}"
+    setsid /usr/bin/gammastep -m wayland -O "$temp" >/dev/null 2>&1 < /dev/null &
+    echo $! > "$PIDFILE"
+    exit 0
+else
+    exec /usr/bin/gammastep "$@"
+fi
