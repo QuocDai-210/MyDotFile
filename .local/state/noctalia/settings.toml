@@ -1,0 +1,188 @@
+config_version = 15
+
+[bar.default]
+center = [ "clock", "media" ]
+end = [ "tray", "volume", "brightness", "network", "battery", "control-center", "custom_lock", "session" ]
+margin_ends = 500
+start = [ "custom_button_2", "active_window" ]
+
+[idle]
+behavior_order = [ "screen-off", "lock", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "command"
+    command = "pgrep -x quickshell >/dev/null || /home/quocdai210/.local/share/quickshell-lockscreen/lock.sh"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "command"
+    command = "pgrep -x quickshell >/dev/null || (/home/quocdai210/.local/share/quickshell-lockscreen/lock.sh & sleep 2); systemctl suspend"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 300.0
+
+[lockscreen]
+lock_before_suspend = false
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1920.0
+    cy = 1648.125
+    output = "HDMI-A-1"
+    placement_height = 2160.0
+    placement_width = 3840.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 540.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_variant"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[shell]
+niri_overview_type_to_launch_enabled = true
+
+    [shell.panel]
+    transparency_mode = "soft"
+
+    [shell.session.power]
+    reboot = "/usr/bin/systemctl --no-wall reboot"
+    shutdown = "/usr/bin/systemctl --no-wall poweroff"
+    suspend = "pgrep -x quickshell >/dev/null || (/home/quocdai210/.local/share/quickshell-lockscreen/lock.sh & sleep 2); systemctl suspend"
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = false
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = false
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "builtin"
+wallpaper_scheme = "vibrant"
+
+[wallpaper.default]
+path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
+
+[wallpaper.last]
+path = "/usr/share/noctalia/assets/noctalia-wallpaper.png"
+
+[widget.battery]
+label_content = "time"
+show_label = false
+
+[widget.brightness]
+show_label = false
+
+[widget.custom_button_2]
+glyph = "flame-filled"
+type = "custom_button"
+
+[widget.custom_lock]
+glyph = "lock"
+type = "custom_button"
+
+    [widget.custom_lock.actions]
+    left = "exec pgrep -x quickshell >/dev/null || /home/quocdai210/.local/share/quickshell-lockscreen/lock.sh"
+
+[widget.media]
+hide_when_no_media = true
+
+[widget.network]
+show_label = false
+
+[widget.volume]
+show_label = true
+type = "volume"
+
+    [widget.volume.actions]
+    right = "exec flock /home/quocdai210/.config/niri/config.kdl wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    scroll_down = "exec flock /home/quocdai210/.config/niri/config.kdl wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"
+    scroll_up = "exec flock /home/quocdai210/.config/niri/config.kdl wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+ -l 1.0"
